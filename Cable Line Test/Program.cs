@@ -38,6 +38,17 @@ namespace Cable_Line_Test
                     return;
                 }
 
+                try
+                {
+                    if (!Common.SystemDateCheck.IsSystemDateValid())
+                        return;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Could not check the system date: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
                 Application.Run(new BCC());
             }
         }

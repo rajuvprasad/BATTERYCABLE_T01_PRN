@@ -81,6 +81,12 @@ namespace Cable_Line_Test
             supportInfo.Show();
         }
 
+        private void labelPrintInfoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            LabelPrintInfo labelPrintInfo = new LabelPrintInfo();
+            labelPrintInfo.Show();
+        }
+
         private void numericUpDown_ScreenSize_ValueChanged(object sender, EventArgs e)
         {
             var configSettings = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);

@@ -37,6 +37,7 @@
             this.toolStripDropDownButton1 = new System.Windows.Forms.ToolStripDropDownButton();
             this.userManualToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.supportToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.labelPrintInfoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripBtn_Exit = new System.Windows.Forms.ToolStripButton();
             this.MainPanel = new System.Windows.Forms.Panel();
             this.numericUpDown_ScreenSize = new System.Windows.Forms.NumericUpDown();
@@ -118,7 +119,8 @@
             this.toolStripDropDownButton1.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
             this.toolStripDropDownButton1.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.userManualToolStripMenuItem,
-            this.supportToolStripMenuItem});
+            this.supportToolStripMenuItem,
+            this.labelPrintInfoToolStripMenuItem});
             this.toolStripDropDownButton1.Font = new System.Drawing.Font("Calibri", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.toolStripDropDownButton1.Image = ((System.Drawing.Image)(resources.GetObject("toolStripDropDownButton1.Image")));
             this.toolStripDropDownButton1.ImageTransparentColor = System.Drawing.Color.Magenta;
@@ -143,6 +145,15 @@
             this.supportToolStripMenuItem.Size = new System.Drawing.Size(216, 22);
             this.supportToolStripMenuItem.Text = "Support Info";
             this.supportToolStripMenuItem.Click += new System.EventHandler(this.supportToolStripMenuItem_Click);
+            //
+            // labelPrintInfoToolStripMenuItem
+            //
+            this.labelPrintInfoToolStripMenuItem.Name = "labelPrintInfoToolStripMenuItem";
+            this.labelPrintInfoToolStripMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift)
+            | System.Windows.Forms.Keys.L)));
+            this.labelPrintInfoToolStripMenuItem.Size = new System.Drawing.Size(216, 22);
+            this.labelPrintInfoToolStripMenuItem.Text = "Label Print Info";
+            this.labelPrintInfoToolStripMenuItem.Click += new System.EventHandler(this.labelPrintInfoToolStripMenuItem_Click);
             // 
             // toolStripBtn_Exit
             // 
@@ -237,6 +248,7 @@
         private System.Windows.Forms.ToolStripDropDownButton toolStripDropDownButton1;
         private System.Windows.Forms.ToolStripMenuItem userManualToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem supportToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem labelPrintInfoToolStripMenuItem;
         private System.Windows.Forms.NumericUpDown numericUpDown_ScreenSize;
         private System.Windows.Forms.Label label10;
     }

@@ -1,0 +1,46 @@
+# Change Log - Battery Cable EOL Tester V2.0 (INFAC T01)
+
+Newest first. Each entry lists the commit(s), what changed, and anything to do on the client PC.
+
+## 2026-12-01 - System date check, Label Print Info, save before print
+
+- **System date check at startup.** If today's system date is earlier than the latest test date in
+  `TESTING_DATA`, the app shows a warning in Tamil, English and Hindi ("system date has been tampered,
+  report to your supervisor") and closes. Date only, checked only at startup. (`Common/SystemDateCheck.cs`, `Program.cs`)
+- **HELP > Label Print Info (Ctrl+Shift+L).** New popup showing the label printer name (`EOL_LABEL_PRNTR`),
+  the label file folder, this PC's machine ID, every PRN placeholder with an example value, and the label
+  file rules. (`LabelPrintInfo.cs`, `CLT.cs`)
+- **Placeholders in one place.** Printing and the popup both use `Common/LabelPlaceholders.cs`;
+  add new placeholders there only.
+- **Save first, then print.** The test record and lot counter are committed before the label prints, so a
+  power loss can no longer leave a label without a record. If saving fails, no label is printed.
+- **Print errors no longer crash the app.** A missing label file or a printer that refuses the job shows
+  "Test data saved, but the label was NOT printed" with the reason.
+- **Label date/time = test time.** `@ddMMyy@` and `@HH:mm:ss@` now use the test time (same as the database)
+  instead of the time of printing.
+
+## 2026-12-01 - `09b0ef5` Fix second label failing
+
+- The temporary label file `EOL_LABEL_PRNTR_FILE.prn` was left open after printing, so the second test
+  crashed with "file is being used by another process". It is now closed after reading. (`Common/RawPrinterHelper.cs`)
+
+## 2026-12-01 - `79059c8` Ignore Release build output
+
+- Added `.gitignore` for `bin/Release/` and `obj/Release/`.
+
+## 2026-11-22 - `4a38121`, `3c38172` Fix lot number crash, daily running serial
+
+- Fixed the crash after a production cable test (`lotNo` was never loaded, `Convert.ToInt32("")`).
+- New table `PART_RUNNING_SERIAL` (same structure as T0A): the lot number runs per part and resets daily;
+  it is advanced only on PASS, in the same transaction as the `TESTING_DATA` record.
+- `Common/DatabaseSchema.cs` upgrades an existing client `CLT.accdb` on every start (creates the table,
+  makes the `LOT_NUMBER` index non-unique), so the client database does not need to be replaced.
+- `4a38121` first kept the counter per machine; `3c38172` corrected it to per part per day.
+
+## 2026-11-20 - `6404037` install.sh
+
+- `install.sh` builds and installs the app on a client PC (run from Git Bash as administrator). Keeps and
+  backs up an existing `CLT.accdb`, creates shortcuts, copies the manual to `D:\Manual`.
+- Note: it overwrites `BarcodePrintFileNames.txt` with the empty copy from the repo - back it up first.
+
+## 2026-11-20 - `24cbeae` Initial code commit

@@ -345,9 +345,14 @@ namespace Cable_Line_Test
                         lbl_Status_Text.Text = "PASS";
                         lbl_Status_Text.BackColor = Color.Lime;
                         txt_Message_Text.Text = Constants.Messages.Test_Cable_Pass;
-                        if (!string.IsNullOrWhiteSpace(barcodePrintFileName) && !(barcodePrintFileName == "NO_BARCODE_PRINT_FILE"))
-                            printBarcodeLabel();
-                        save_Testing_Data();
+                        // Save first: a label must never exist without its test record (e.g. after a power loss)
+                        if (save_Testing_Data())
+                        {
+                            if (!string.IsNullOrWhiteSpace(barcodePrintFileName) && !(barcodePrintFileName == "NO_BARCODE_PRINT_FILE"))
+                                printBarcodeLabel();
+                        }
+                        else
+                            txt_Message_Text.Text = Constants.Messages.Test_Data_Not_Saved;
                         player.Stream = Properties.Sounds.pass;
                         player.Play();
                         check_CableReleasePin();
@@ -399,7 +404,7 @@ namespace Cable_Line_Test
                 {
                     lotNumber++;
                     lotNo = lotNumber.ToString("D7");
-                    traceabilityCode = testDateTime.ToString("yyMMdd") + "I" + machineID.Substring(2) + "G1A" + lotNo;
+                    traceabilityCode = Common.LabelPlaceholders.TraceabilityCode(testDateTime, machineID, lotNo);
 
                     using (var cmd = dbCon.CreateCommand())
                     {
@@ -413,9 +418,11 @@ namespace Cable_Line_Test
             }
         }
 
-        private void save_Testing_Data()
+        // Returns true once the test record (and, on PASS, the running serial) is committed
+        private bool save_Testing_Data()
         {
             bool isPass = lbl_Status_Text.Text.Equals("PASS");
+            bool saved = false;
 
             using (OleDbConnection dbCon = new OleDbConnection(Properties.Settings.Default.CLTConnectionString))
             {
@@ -474,6 +481,7 @@ namespace Cable_Line_Test
                         }
 
                         tx.Commit();
+                        saved = true;
                     }
                     catch (Exception ex)
                     {
@@ -483,6 +491,7 @@ namespace Cable_Line_Test
                 }
             }
             display_Data();
+            return saved;
         }
 
         private DateTime GetDateWithoutMilliseconds(DateTime d)
@@ -670,33 +679,41 @@ namespace Cable_Line_Test
             start_CheckAsync();
         }
 
+        // Called only after the test data is saved, so a printing problem is reported instead of crashing the app
         private void printBarcodeLabel()
         {
-            string printFileText = File.ReadAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, barcodePrintFileName));
+            string labelFileName = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, barcodePrintFileName);
+            try
+            {
+                if (!File.Exists(labelFileName))
+                    throw new FileNotFoundException("Label file not found: " + labelFileName);
 
-            printFileText = printFileText.Replace("@alcCode@", txt_ALC.Text);
-            printFileText = printFileText.Replace("@partNumber@", txt_PartNumber.Text);
-            printFileText = printFileText.Replace("@partName@", txt_PartName.Text);
-            printFileText = printFileText.Replace("@carMaker@", txt_CarMaker.Text);
-            printFileText = printFileText.Replace("@carModel@", txt_CarModel.Text);
-            printFileText = printFileText.Replace("@transmission@", txt_ATMT.Text);
-            printFileText = printFileText.Replace("@engine@", txt_Engine.Text);
-            printFileText = printFileText.Replace("@variant@", txt_Variant.Text);
-            printFileText = printFileText.Replace("@lotNo@", lotNo);
-            printFileText = printFileText.Replace("@traceabilityCode@", traceabilityCode);
-            printFileText = printFileText.Replace("@ddMMyy@", GetDateTime(DateTime.Now, "ddMMyy"));
-            printFileText = printFileText.Replace("@HH:mm:ss@", GetDateTime(DateTime.Now, "HH:mm:ss"));
-            printFileText = printFileText.Replace("@machineID@", machineID);
-            printFileText = printFileText.Replace("@machineID_NoAlphabet@", machineID.Substring(2));
+                var labelData = new Common.LabelData
+                {
+                    AlcCode = txt_ALC.Text,
+                    PartNumber = txt_PartNumber.Text,
+                    PartName = txt_PartName.Text,
+                    CarMaker = txt_CarMaker.Text,
+                    CarModel = txt_CarModel.Text,
+                    Transmission = txt_ATMT.Text,
+                    Engine = txt_Engine.Text,
+                    Variant = txt_Variant.Text,
+                    LotNo = lotNo,
+                    TraceabilityCode = traceabilityCode,
+                    MachineID = machineID,
+                    TestDateTime = testDateTime
+                };
+                string printFileText = Common.LabelPlaceholders.Fill(File.ReadAllText(labelFileName), labelData);
 
-            string tmpFileName = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Common.Constants.tmpLabelPrintFileName);
-            File.WriteAllText(tmpFileName, printFileText);
-            Common.RawPrinterHelper.SendFileToPrinter(Common.Constants.printerName, tmpFileName);
-        }
-
-        private string GetDateTime(DateTime d, string format)
-        {
-            return (d.ToString(format));
+                string tmpFileName = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Common.Constants.tmpLabelPrintFileName);
+                File.WriteAllText(tmpFileName, printFileText);
+                if (!Common.RawPrinterHelper.SendFileToPrinter(Common.Constants.printerName, tmpFileName))
+                    throw new IOException("Printer '" + Common.Constants.printerName + "' did not accept the label. Check that it is installed with this name and switched on.");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Test data saved, but the label was NOT printed:\n\n" + ex.Message, "Label Print Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
         private void pictureBox_PartImage_MouseClick(object sender, MouseEventArgs e)

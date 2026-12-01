@@ -21,6 +21,7 @@ namespace Cable_Line_Test.Resources
             public const string NG_Master_Fail = "NG Master Cable Test Failed";
             public const string Test_Cable_Pass = "Battery Cable Test Passed";
             public const string Test_Cable_Fail = "Battery Cable Test Failed";
+            public const string Test_Data_Not_Saved = "Battery Cable Test Passed, but the test data could NOT be saved - label NOT printed";
         }
 
         public static class TestStatus
