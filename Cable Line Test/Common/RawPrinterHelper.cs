@@ -77,20 +77,13 @@ namespace Cable_Line_Test.Common
 
         public static bool SendFileToPrinter(string szPrinterName, string szFileName)
         {
-            // Open the file.
-            FileStream fs = new FileStream(szFileName, FileMode.Open);
-            // Create a BinaryReader on the file.
-            BinaryReader br = new BinaryReader(fs);
-            // Dim an array of bytes big enough to hold the file's contents.
-            Byte[] bytes = new Byte[fs.Length];
+            // Read the whole file; ReadAllBytes closes it again so the next label can overwrite it.
+            Byte[] bytes = File.ReadAllBytes(szFileName);
             bool bSuccess = false;
             // Your unmanaged pointer.
             IntPtr pUnmanagedBytes = new IntPtr(0);
-            int nLength;
+            int nLength = bytes.Length;
 
-            nLength = Convert.ToInt32(fs.Length);
-            // Read the contents of the file into the array.
-            bytes = br.ReadBytes(nLength);
             // Allocate some unmanaged memory for those bytes.
             pUnmanagedBytes = Marshal.AllocCoTaskMem(nLength);
             // Copy the managed byte array into the unmanaged array.
