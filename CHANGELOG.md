@@ -2,7 +2,13 @@
 
 Newest first. Each entry lists the commit(s), what changed, and anything to do on the client PC.
 
-## 2026-12-01 - System date check, Label Print Info, save before print
+## 2026-12-01 - install.sh keeps BarcodePrintFileNames.txt
+
+- On an upgrade, `install.sh` now keeps the existing `BarcodePrintFileNames.txt` in the install folder
+  instead of overwriting it with the empty copy from the repo. A fresh install still gets the repo copy.
+  No more need to back it up before upgrading.
+
+## 2026-12-01 - `23c45f0` System date check, Label Print Info, save before print
 
 - **System date check at startup.** If today's system date is earlier than the latest test date in
   `TESTING_DATA`, the app shows a warning in Tamil, English and Hindi ("system date has been tampered,
@@ -41,6 +47,7 @@ Newest first. Each entry lists the commit(s), what changed, and anything to do o
 
 - `install.sh` builds and installs the app on a client PC (run from Git Bash as administrator). Keeps and
   backs up an existing `CLT.accdb`, creates shortcuts, copies the manual to `D:\Manual`.
-- Note: it overwrites `BarcodePrintFileNames.txt` with the empty copy from the repo - back it up first.
+- Note: this version overwrote `BarcodePrintFileNames.txt` with the empty copy from the repo
+  (fixed 2026-12-01, see above).
 
 ## 2026-11-20 - `24cbeae` Initial code commit

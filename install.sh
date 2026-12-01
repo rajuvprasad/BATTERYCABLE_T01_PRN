@@ -10,7 +10,7 @@
 #      ADLINK PCIS-DASK driver).
 #   2. Builds the solution in Release configuration.
 #   3. Copies the application into the install directory (an existing CLT.accdb
-#      database is kept, never overwritten).
+#      database and BarcodePrintFileNames.txt are kept, never overwritten).
 #   4. Copies the user manual to D:\Manual (path hard-coded in the app) and
 #      creates D:\PartImage.
 #   5. Grants the local Users group write access to the install directory (the
@@ -190,8 +190,13 @@ mkdir -p "$INSTALL_DIR"
 
 cp -f "$BUILD_DIR/$EXE_NAME"        "$INSTALL_DIR/"
 cp -f "$BUILD_DIR/$EXE_NAME.config" "$INSTALL_DIR/"
-cp -f "$BUILD_DIR/BarcodePrintFileNames.txt" "$INSTALL_DIR/"
 cp -f "$PROJECT_DIR/Icon1.ico"      "$INSTALL_DIR/"
+# The operator fills in the label file list after install; keep it on upgrades.
+if [[ -f "$INSTALL_DIR/BarcodePrintFileNames.txt" ]]; then
+    ok "Existing BarcodePrintFileNames.txt kept"
+else
+    cp -f "$BUILD_DIR/BarcodePrintFileNames.txt" "$INSTALL_DIR/"
+fi
 # Label print templates (*.prn) referenced by BarcodePrintFileNames.txt, if any ship with the build.
 find "$BUILD_DIR" -maxdepth 1 -name '*.prn' -exec cp -f {} "$INSTALL_DIR/" \;
 
