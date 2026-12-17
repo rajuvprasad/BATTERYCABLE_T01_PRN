@@ -24,6 +24,25 @@ namespace Cable_Line_Test.Resources
             public const string Test_Data_Not_Saved = "Battery Cable Test Passed, but the test data could NOT be saved - label NOT printed";
         }
 
+        // Saved in TESTING_DATA.SCANNED_TEXT / SCAN_RESULT
+        public static class LabelScan
+        {
+            public const string NotRequired = "BARCODE SCAN NOT REQUIRED";
+            public const string Failed = "BARCODE SCAN FAILED";
+            public const string Skipped = "BARCODE SCAN SKIPPED";
+            public const string NotReceived = "BARCODE SCAN NOT RECEIVED";
+
+            public const string ResultOK = "OK";
+            public const string ResultNG = "NG";
+            public const string ResultNotReceived = "***";
+            public const string ResultNA = "NA";
+
+            public const string NG_Title = "Scan NG";
+            public const string NG_Message = "Barcode Scan found NG.\nDo NOT fix the Barcode Label to the part.\nPaste it on Production Log Book as NG.";
+            public const string NotReceived_Title = "Scan Not Received";
+            public const string NotReceived_Message = "Printed label was NOT scanned within 6 seconds.\nDo NOT fix the Barcode Label to the part (if available).\nPaste it on Production Log Book as ***.";
+        }
+
         public static class TestStatus
         {
             public const string Ready = "READY";

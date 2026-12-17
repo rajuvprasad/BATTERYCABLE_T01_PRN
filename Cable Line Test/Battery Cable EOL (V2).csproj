@@ -179,6 +179,9 @@
       <DependentUpon>TestCenter.cs</DependentUpon>
     </Compile>
     <Compile Include="Validate.cs" />
+    <Compile Include="WaterMarkTextBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="WorkData.cs">
       <SubType>Form</SubType>
     </Compile>

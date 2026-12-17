@@ -56,6 +56,7 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle25 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle26 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle27 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle29 = new System.Windows.Forms.DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(TestCenter));
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
             this.splitContainer2 = new System.Windows.Forms.SplitContainer();
@@ -108,6 +109,10 @@
             this.LOT_ID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.DATETIME = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.OVERALL_STATUS = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.SCAN_RESULT = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.panel_LabelScan = new System.Windows.Forms.Panel();
+            this.txt_PrintedLabelScanData = new Cable_Line_Test.WaterMarkTextBox();
+            this.chk_LabelScan = new System.Windows.Forms.CheckBox();
             this.splitContainer7 = new System.Windows.Forms.SplitContainer();
             this.pictureBox_PartImage = new System.Windows.Forms.PictureBox();
             this.label1 = new System.Windows.Forms.Label();
@@ -147,6 +152,7 @@
             this.splitContainer6.Panel2.SuspendLayout();
             this.splitContainer6.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dGV_Data)).BeginInit();
+            this.panel_LabelScan.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer7)).BeginInit();
             this.splitContainer7.Panel1.SuspendLayout();
             this.splitContainer7.Panel2.SuspendLayout();
@@ -889,6 +895,7 @@
             // splitContainer6.Panel1
             // 
             this.splitContainer6.Panel1.Controls.Add(this.dGV_Data);
+            this.splitContainer6.Panel1.Controls.Add(this.panel_LabelScan);
             // 
             // splitContainer6.Panel2
             // 
@@ -921,7 +928,8 @@
             this.PARTDETAILS_PART_NUMBER,
             this.LOT_ID,
             this.DATETIME,
-            this.OVERALL_STATUS});
+            this.OVERALL_STATUS,
+            this.SCAN_RESULT});
             dataGridViewCellStyle28.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle28.BackColor = System.Drawing.SystemColors.Window;
             dataGridViewCellStyle28.Font = new System.Drawing.Font("Cambria", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -942,7 +950,7 @@
             this.dGV_Data.RowHeadersWidthSizeMode = System.Windows.Forms.DataGridViewRowHeadersWidthSizeMode.AutoSizeToDisplayedHeaders;
             this.dGV_Data.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.dGV_Data.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dGV_Data.Size = new System.Drawing.Size(708, 268);
+            this.dGV_Data.Size = new System.Drawing.Size(708, 238);
             this.dGV_Data.TabIndex = 0;
             this.dGV_Data.TabStop = false;
             // 
@@ -968,12 +976,12 @@
             this.PARTDETAILS_PART_NUMBER.DefaultCellStyle = dataGridViewCellStyle24;
             this.PARTDETAILS_PART_NUMBER.FillWeight = 93.27411F;
             this.PARTDETAILS_PART_NUMBER.HeaderText = "PART NUMBER";
-            this.PARTDETAILS_PART_NUMBER.MinimumWidth = 175;
+            this.PARTDETAILS_PART_NUMBER.MinimumWidth = 140;
             this.PARTDETAILS_PART_NUMBER.Name = "PARTDETAILS_PART_NUMBER";
             this.PARTDETAILS_PART_NUMBER.ReadOnly = true;
             this.PARTDETAILS_PART_NUMBER.Resizable = System.Windows.Forms.DataGridViewTriState.False;
             this.PARTDETAILS_PART_NUMBER.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            this.PARTDETAILS_PART_NUMBER.Width = 175;
+            this.PARTDETAILS_PART_NUMBER.Width = 140;
             // 
             // LOT_ID
             // 
@@ -983,12 +991,12 @@
             this.LOT_ID.DefaultCellStyle = dataGridViewCellStyle25;
             this.LOT_ID.FillWeight = 93.27411F;
             this.LOT_ID.HeaderText = "LOT ID";
-            this.LOT_ID.MinimumWidth = 175;
+            this.LOT_ID.MinimumWidth = 140;
             this.LOT_ID.Name = "LOT_ID";
             this.LOT_ID.ReadOnly = true;
             this.LOT_ID.Resizable = System.Windows.Forms.DataGridViewTriState.False;
             this.LOT_ID.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            this.LOT_ID.Width = 175;
+            this.LOT_ID.Width = 140;
             // 
             // DATETIME
             // 
@@ -998,12 +1006,12 @@
             this.DATETIME.DefaultCellStyle = dataGridViewCellStyle26;
             this.DATETIME.FillWeight = 93.27411F;
             this.DATETIME.HeaderText = "DATE";
-            this.DATETIME.MinimumWidth = 175;
+            this.DATETIME.MinimumWidth = 140;
             this.DATETIME.Name = "DATETIME";
             this.DATETIME.ReadOnly = true;
             this.DATETIME.Resizable = System.Windows.Forms.DataGridViewTriState.False;
             this.DATETIME.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            this.DATETIME.Width = 175;
+            this.DATETIME.Width = 140;
             // 
             // OVERALL_STATUS
             // 
@@ -1017,7 +1025,66 @@
             this.OVERALL_STATUS.ReadOnly = true;
             this.OVERALL_STATUS.Resizable = System.Windows.Forms.DataGridViewTriState.False;
             this.OVERALL_STATUS.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            // 
+            //
+            // SCAN_RESULT
+            //
+            this.SCAN_RESULT.DataPropertyName = "SCAN_RESULT";
+            dataGridViewCellStyle29.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            this.SCAN_RESULT.DefaultCellStyle = dataGridViewCellStyle29;
+            this.SCAN_RESULT.FillWeight = 93.27411F;
+            this.SCAN_RESULT.HeaderText = "SCAN RESULT";
+            this.SCAN_RESULT.MinimumWidth = 100;
+            this.SCAN_RESULT.Name = "SCAN_RESULT";
+            this.SCAN_RESULT.ReadOnly = true;
+            this.SCAN_RESULT.Resizable = System.Windows.Forms.DataGridViewTriState.False;
+            this.SCAN_RESULT.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
+            //
+            // panel_LabelScan
+            //
+            this.panel_LabelScan.Controls.Add(this.txt_PrintedLabelScanData);
+            this.panel_LabelScan.Controls.Add(this.chk_LabelScan);
+            this.panel_LabelScan.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.panel_LabelScan.Location = new System.Drawing.Point(0, 238);
+            this.panel_LabelScan.Margin = new System.Windows.Forms.Padding(0);
+            this.panel_LabelScan.Name = "panel_LabelScan";
+            this.panel_LabelScan.Padding = new System.Windows.Forms.Padding(2);
+            this.panel_LabelScan.Size = new System.Drawing.Size(708, 30);
+            this.panel_LabelScan.TabIndex = 1;
+            //
+            // txt_PrintedLabelScanData
+            //
+            this.txt_PrintedLabelScanData.BackColor = System.Drawing.Color.Aqua;
+            this.txt_PrintedLabelScanData.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.txt_PrintedLabelScanData.Font = new System.Drawing.Font("Cambria", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txt_PrintedLabelScanData.ForeColor = System.Drawing.Color.Black;
+            this.txt_PrintedLabelScanData.Location = new System.Drawing.Point(24, 2);
+            this.txt_PrintedLabelScanData.MaxLength = 255;
+            this.txt_PrintedLabelScanData.Multiline = true;
+            this.txt_PrintedLabelScanData.Name = "txt_PrintedLabelScanData";
+            this.txt_PrintedLabelScanData.ReadOnly = true;
+            this.txt_PrintedLabelScanData.Size = new System.Drawing.Size(682, 26);
+            this.txt_PrintedLabelScanData.TabIndex = 1;
+            this.txt_PrintedLabelScanData.TabStop = false;
+            this.txt_PrintedLabelScanData.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.txt_PrintedLabelScanData.WaterMarkColor = System.Drawing.Color.Silver;
+            this.txt_PrintedLabelScanData.WaterMarkText = "PRINTED LABEL SCAN DATA";
+            this.txt_PrintedLabelScanData.TextChanged += new System.EventHandler(this.txt_PrintedLabelScanData_TextChanged);
+            //
+            // chk_LabelScan
+            //
+            this.chk_LabelScan.AutoCheck = false;
+            this.chk_LabelScan.CheckAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.chk_LabelScan.Checked = true;
+            this.chk_LabelScan.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chk_LabelScan.Dock = System.Windows.Forms.DockStyle.Left;
+            this.chk_LabelScan.Location = new System.Drawing.Point(2, 2);
+            this.chk_LabelScan.Name = "chk_LabelScan";
+            this.chk_LabelScan.Size = new System.Drawing.Size(22, 26);
+            this.chk_LabelScan.TabIndex = 0;
+            this.chk_LabelScan.TabStop = false;
+            this.chk_LabelScan.UseVisualStyleBackColor = true;
+            this.chk_LabelScan.Click += new System.EventHandler(this.chk_LabelScan_Click);
+            //
             // splitContainer7
             // 
             this.splitContainer7.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -1171,6 +1238,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer6)).EndInit();
             this.splitContainer6.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dGV_Data)).EndInit();
+            this.panel_LabelScan.ResumeLayout(false);
+            this.panel_LabelScan.PerformLayout();
             this.splitContainer7.Panel1.ResumeLayout(false);
             this.splitContainer7.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer7)).EndInit();
@@ -1233,6 +1302,10 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn LOT_ID;
         private System.Windows.Forms.DataGridViewTextBoxColumn DATETIME;
         private System.Windows.Forms.DataGridViewTextBoxColumn OVERALL_STATUS;
+        private System.Windows.Forms.DataGridViewTextBoxColumn SCAN_RESULT;
+        private System.Windows.Forms.Panel panel_LabelScan;
+        private WaterMarkTextBox txt_PrintedLabelScanData;
+        private System.Windows.Forms.CheckBox chk_LabelScan;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.DataGridViewTextBoxColumn CAR_MAKER;
         private System.Windows.Forms.DataGridViewTextBoxColumn PART_NAME;

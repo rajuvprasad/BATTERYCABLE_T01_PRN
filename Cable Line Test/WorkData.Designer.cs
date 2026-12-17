@@ -59,6 +59,8 @@
             this.CAR_MODEL = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.ENGINE = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.VARIANT = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.SCANNED_TEXT = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.SCAN_RESULT = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
             this.toolStripStatusLabel1 = new System.Windows.Forms.ToolStripStatusLabel();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
@@ -302,7 +304,9 @@
             this.TRANSMISSION,
             this.CAR_MODEL,
             this.ENGINE,
-            this.VARIANT});
+            this.VARIANT,
+            this.SCANNED_TEXT,
+            this.SCAN_RESULT});
             dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
             dataGridViewCellStyle2.Font = new System.Drawing.Font("Cambria", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -443,7 +447,25 @@
             this.VARIANT.MinimumWidth = 50;
             this.VARIANT.Name = "VARIANT";
             this.VARIANT.ReadOnly = true;
-            // 
+            //
+            // SCANNED_TEXT
+            //
+            this.SCANNED_TEXT.DataPropertyName = "SCANNED_TEXT";
+            this.SCANNED_TEXT.FillWeight = 161.6751F;
+            this.SCANNED_TEXT.HeaderText = "SCANNED TEXT";
+            this.SCANNED_TEXT.MinimumWidth = 150;
+            this.SCANNED_TEXT.Name = "SCANNED_TEXT";
+            this.SCANNED_TEXT.ReadOnly = true;
+            //
+            // SCAN_RESULT
+            //
+            this.SCAN_RESULT.DataPropertyName = "SCAN_RESULT";
+            this.SCAN_RESULT.FillWeight = 80.83756F;
+            this.SCAN_RESULT.HeaderText = "SCAN RESULT";
+            this.SCAN_RESULT.MinimumWidth = 50;
+            this.SCAN_RESULT.Name = "SCAN_RESULT";
+            this.SCAN_RESULT.ReadOnly = true;
+            //
             // statusStrip1
             // 
             this.statusStrip1.AutoSize = false;
@@ -534,5 +556,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn CAR_MODEL;
         private System.Windows.Forms.DataGridViewTextBoxColumn ENGINE;
         private System.Windows.Forms.DataGridViewTextBoxColumn VARIANT;
+        private System.Windows.Forms.DataGridViewTextBoxColumn SCANNED_TEXT;
+        private System.Windows.Forms.DataGridViewTextBoxColumn SCAN_RESULT;
     }
 }

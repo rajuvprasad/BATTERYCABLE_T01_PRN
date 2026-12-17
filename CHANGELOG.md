@@ -2,7 +2,26 @@
 
 Newest first. Each entry lists the commit(s), what changed, and anything to do on the client PC.
 
-## 2026-12-01 - install.sh keeps BarcodePrintFileNames.txt
+## 2026-12-12 - Printed label scan verification
+
+- **Scan the printed label.** After a PASS label prints, the operator scans it into the new "PRINTED LABEL SCAN DATA"
+  box under the test results grid. Within 6 s of the print the first character must arrive; 2 s after it the text is
+  checked: it must contain this test's traceability code (OK), otherwise NG. No scan within 6 s gives `***`.
+  NG and `***` show a popup ("Scan NG" / "Scan Not Received") that must be OK'd. The next cycle starts only when
+  the release pin wait and the scan (incl. popup) are both done. Same timings as the EOL project, no PLC alerts.
+- **Scan checkbox** (left of the scan box). Checked on every part load; unchecked and locked for parts whose label
+  file is `NO_BARCODE_PRINT_FILE` or blank. Switching it off or on needs a login (same login as SETTINGS).
+- **Saved per test** in two new `TESTING_DATA` columns, `SCANNED_TEXT` / `SCAN_RESULT`:
+  cable FAIL or no label file = `BARCODE SCAN NOT REQUIRED` / `NA`; checkbox off = `BARCODE SCAN SKIPPED` / `NA`;
+  label print failed = `BARCODE SCAN FAILED` / `***`; no scan = `BARCODE SCAN NOT RECEIVED` / `***`;
+  otherwise the scanned text / `OK` or `NG`.
+- **SCAN RESULT column** in the Test Console results grid; **SCANNED TEXT** and **SCAN RESULT** columns in Work Data
+  and its Excel export.
+- Files: `TestCenter.cs`, `TestCenter.Designer.cs`, `WorkData.Designer.cs`, `WaterMarkTextBox.cs` (copied from EOL),
+  `Resources/Constants.cs`, `Common/DatabaseSchema.cs`, bundled `CLT.accdb`.
+- **Client PC:** nothing to do. The two columns are added to the existing `CLT.accdb` automatically at app start.
+
+## 2026-12-01 - `9b297be` install.sh keeps BarcodePrintFileNames.txt
 
 - On an upgrade, `install.sh` now keeps the existing `BarcodePrintFileNames.txt` in the install folder
   instead of overwriting it with the empty copy from the repo. A fresh install still gets the repo copy.

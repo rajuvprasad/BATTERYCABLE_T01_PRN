@@ -45,6 +45,13 @@ namespace Cable_Line_Test
         private Stopwatch releasePin_sw = new Stopwatch();
         private Int32 releasePin_TimeInterval = 10000;
 
+        // Printed label scan verification (same timings as EOL)
+        private readonly Int32 printedLabelScanDataInput_WaitTime = 6000; // 6 secs wait for the first character of the printed label scan
+        private readonly Int32 printedLabelScanDataInput_TimeInterval = 2000; // 2 secs from the first character for the scanner to finish (scanned text stays visible)
+        private bool printedLabelScanDataInput_Received = false;
+        // ID of the TESTING_DATA row saved for the current test, so its scan result updates exactly that row
+        private int testingDataID;
+
         private void FirstCharacterEntered()
         {
             sw.Start();
@@ -139,6 +146,10 @@ namespace Cable_Line_Test
                         }
 
                         display_Data();
+
+                        // Label scan is checked on every part load; parts without a label file have nothing to scan
+                        chk_LabelScan.Checked = hasBarcodePrintFile();
+                        chk_LabelScan.Enabled = hasBarcodePrintFile();
 
                         foreach (DataGridViewRow row in dGV_DIO_Line_Details_Test.Rows)
                         {
@@ -345,17 +356,43 @@ namespace Cable_Line_Test
                         lbl_Status_Text.Text = "PASS";
                         lbl_Status_Text.BackColor = Color.Lime;
                         txt_Message_Text.Text = Constants.Messages.Test_Cable_Pass;
-                        // Save first: a label must never exist without its test record (e.g. after a power loss)
-                        if (save_Testing_Data())
+
+                        // Scan result known up front, or left empty until the printed label is scanned
+                        bool scanPrintedLabel = hasBarcodePrintFile() && chk_LabelScan.Checked;
+                        string scannedText = null, scanResult = null;
+                        if (!hasBarcodePrintFile())
                         {
-                            if (!string.IsNullOrWhiteSpace(barcodePrintFileName) && !(barcodePrintFileName == "NO_BARCODE_PRINT_FILE"))
-                                printBarcodeLabel();
+                            scannedText = Constants.LabelScan.NotRequired;
+                            scanResult = Constants.LabelScan.ResultNA;
+                        }
+                        else if (!scanPrintedLabel)
+                        {
+                            scannedText = Constants.LabelScan.Skipped;
+                            scanResult = Constants.LabelScan.ResultNA;
+                        }
+
+                        // Save first: a label must never exist without its test record (e.g. after a power loss)
+                        Task labelScanTask = null;
+                        if (save_Testing_Data(scannedText, scanResult))
+                        {
+                            if (hasBarcodePrintFile())
+                            {
+                                bool printed = printBarcodeLabel();
+                                if (scanPrintedLabel)
+                                {
+                                    if (printed)
+                                        labelScanTask = verifyPrintedLabelScanAsync();
+                                    else
+                                        updateScanResult(Constants.LabelScan.Failed, Constants.LabelScan.ResultNotReceived);
+                                }
+                            }
                         }
                         else
                             txt_Message_Text.Text = Constants.Messages.Test_Data_Not_Saved;
                         player.Stream = Properties.Sounds.pass;
                         player.Play();
-                        check_CableReleasePin();
+                        // Release pin wait and label scan run together; the next cycle starts only when both are done
+                        check_CableReleasePin(labelScanTask);
                     }
                     else
                     {
@@ -365,7 +402,7 @@ namespace Cable_Line_Test
                         txt_Message_Text.Text = Constants.Messages.Test_Cable_Fail;
 
                         BlinkStatus();
-                        save_Testing_Data();
+                        save_Testing_Data(Constants.LabelScan.NotRequired, Constants.LabelScan.ResultNA);
                         checkAsync_NGResetPin();
                     }
                 }
@@ -418,8 +455,9 @@ namespace Cable_Line_Test
             }
         }
 
-        // Returns true once the test record (and, on PASS, the running serial) is committed
-        private bool save_Testing_Data()
+        // Returns true once the test record (and, on PASS, the running serial) is committed.
+        // scannedText/scanResult are null when the printed label is still to be scanned (filled in by updateScanResult).
+        private bool save_Testing_Data(string scannedText, string scanResult)
         {
             bool isPass = lbl_Status_Text.Text.Equals("PASS");
             bool saved = false;
@@ -434,8 +472,8 @@ namespace Cable_Line_Test
                         using (var cmd = dbCon.CreateCommand())
                         {
                             cmd.Transaction = tx;
-                            cmd.CommandText = " INSERT INTO TESTING_DATA (MACHINE_ID, LOT_NUMBER, TRACEABILITY_CODE, RECORD_DATE, [DATETIME], OVERALL_STATUS, PARTDETAILS_PART_NUMBER) " +
-                                " VALUES (@macId, @lotNumber, @traceabilityCode, @recordDate, @date, @status, @partnumber) ";
+                            cmd.CommandText = " INSERT INTO TESTING_DATA (MACHINE_ID, LOT_NUMBER, TRACEABILITY_CODE, RECORD_DATE, [DATETIME], OVERALL_STATUS, PARTDETAILS_PART_NUMBER, SCANNED_TEXT, SCAN_RESULT) " +
+                                " VALUES (@macId, @lotNumber, @traceabilityCode, @recordDate, @date, @status, @partnumber, @scannedText, @scanResult) ";
                             cmd.Parameters.AddWithValue("macId", machineID);
                             cmd.Parameters.AddWithValue("lotNumber", lotNo);
                             cmd.Parameters.AddWithValue("traceabilityCode", traceabilityCode);
@@ -443,7 +481,13 @@ namespace Cable_Line_Test
                             cmd.Parameters.AddWithValue("date", testDateTime);
                             cmd.Parameters.AddWithValue("status", isPass ? "OK" : "NG");
                             cmd.Parameters.AddWithValue("partnumber", txt_PartNumber.Text);
+                            cmd.Parameters.AddWithValue("scannedText", (object)scannedText ?? DBNull.Value);
+                            cmd.Parameters.AddWithValue("scanResult", (object)scanResult ?? DBNull.Value);
                             cmd.ExecuteNonQuery();
+
+                            cmd.Parameters.Clear();
+                            cmd.CommandText = "SELECT @@IDENTITY";
+                            testingDataID = Convert.ToInt32(cmd.ExecuteScalar());
                         }
 
                         // Advance the running serial for this part/day (only if PASS)
@@ -521,7 +565,8 @@ namespace Cable_Line_Test
 
         // Method to check if the battery cable is removed from the gig (signal coming at pin 24)
         // This method will be called when NG cable pass/fail and Test cable pass
-        private async void check_CableReleasePin()
+        // labelScanTask: printed label scan still running for a passed test cable, awaited before the next cycle starts
+        private async void check_CableReleasePin(Task labelScanTask = null)
         {
             // Time delay of 12 secs between cable releases
             if (!startingNGCableValidation && !endingNGCableValidation)
@@ -586,6 +631,9 @@ namespace Cable_Line_Test
                 }
                 else
                 {
+                    if (labelScanTask != null)
+                        await labelScanTask;
+
                     lbl_Status_Text.Text = "START";
                     lbl_Status_Text.BackColor = Color.Lime;
                     txt_Message_Text.Text = Constants.Messages.Connect_Test_Cable;
@@ -679,8 +727,9 @@ namespace Cable_Line_Test
             start_CheckAsync();
         }
 
-        // Called only after the test data is saved, so a printing problem is reported instead of crashing the app
-        private void printBarcodeLabel()
+        // Called only after the test data is saved, so a printing problem is reported instead of crashing the app.
+        // Returns false if the label was not printed.
+        private bool printBarcodeLabel()
         {
             string labelFileName = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, barcodePrintFileName);
             try
@@ -709,10 +758,97 @@ namespace Cable_Line_Test
                 File.WriteAllText(tmpFileName, printFileText);
                 if (!Common.RawPrinterHelper.SendFileToPrinter(Common.Constants.printerName, tmpFileName))
                     throw new IOException("Printer '" + Common.Constants.printerName + "' did not accept the label. Check that it is installed with this name and switched on.");
+                return true;
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Test data saved, but the label was NOT printed:\n\n" + ex.Message, "Label Print Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+        }
+
+        private bool hasBarcodePrintFile()
+        {
+            return !string.IsNullOrWhiteSpace(barcodePrintFileName) && barcodePrintFileName != "NO_BARCODE_PRINT_FILE";
+        }
+
+        // Waits for the operator to scan the label just printed and checks it carries this test's traceability code.
+        // Completes only after any NG / *** popup is acknowledged, so the next cycle cannot start before that.
+        private async Task verifyPrintedLabelScanAsync()
+        {
+            string expectedTraceabilityCode = traceabilityCode;
+
+            printedLabelScanDataInput_Received = false;
+            txt_PrintedLabelScanData.Text = string.Empty;
+            txt_PrintedLabelScanData.ReadOnly = false;
+            txt_PrintedLabelScanData.Focus();
+
+            Stopwatch scanWait = Stopwatch.StartNew();
+            while (scanWait.ElapsedMilliseconds < printedLabelScanDataInput_WaitTime && !printedLabelScanDataInput_Received)
+                await Task.Delay(10);
+
+            if (!printedLabelScanDataInput_Received)
+            {
+                txt_PrintedLabelScanData.ReadOnly = true;
+                updateScanResult(Constants.LabelScan.NotReceived, Constants.LabelScan.ResultNotReceived);
+                MessageBox.Show(Constants.LabelScan.NotReceived_Message, Constants.LabelScan.NotReceived_Title, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // Wait for the scanner to finish; the scanned text stays visible meanwhile
+            await Task.Delay(printedLabelScanDataInput_TimeInterval);
+            txt_PrintedLabelScanData.ReadOnly = true;
+
+            string scannedText = txt_PrintedLabelScanData.Text.TrimEnd('\r', '\n');
+            if (scannedText.Contains(expectedTraceabilityCode))
+            {
+                updateScanResult(scannedText, Constants.LabelScan.ResultOK);
+            }
+            else
+            {
+                updateScanResult(scannedText, Constants.LabelScan.ResultNG);
+                MessageBox.Show(Constants.LabelScan.NG_Message, Constants.LabelScan.NG_Title, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            txt_PrintedLabelScanData.Text = string.Empty;
+        }
+
+        private void txt_PrintedLabelScanData_TextChanged(object sender, EventArgs e)
+        {
+            // Only the first character typed by the scanner matters; the text is read once the scanner has finished
+            if (!txt_PrintedLabelScanData.ReadOnly && txt_PrintedLabelScanData.Text.Length > 0)
+                printedLabelScanDataInput_Received = true;
+        }
+
+        // Fills in the scan result of the test record saved for the current cable
+        private void updateScanResult(string scannedText, string scanResult)
+        {
+            try
+            {
+                using (OleDbConnection dbCon = new OleDbConnection(Properties.Settings.Default.CLTConnectionString))
+                using (var cmd = dbCon.CreateCommand())
+                {
+                    cmd.CommandText = "UPDATE TESTING_DATA SET SCANNED_TEXT = @scannedText, SCAN_RESULT = @scanResult WHERE ID = @id";
+                    cmd.Parameters.AddWithValue("scannedText", scannedText);
+                    cmd.Parameters.AddWithValue("scanResult", scanResult);
+                    cmd.Parameters.AddWithValue("id", testingDataID);
+                    dbCon.Open();
+                    cmd.ExecuteNonQuery();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error saving label scan result: " + ex.Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            display_Data();
+        }
+
+        // Only an Admin / Supervisor (anyone with a login) can switch the printed label scan off or on again
+        private void chk_LabelScan_Click(object sender, EventArgs e)
+        {
+            using (LoginForm frm = new LoginForm())
+            {
+                if (frm.ShowDialog() == DialogResult.OK)
+                    chk_LabelScan.Checked = !chk_LabelScan.Checked;
             }
         }
 

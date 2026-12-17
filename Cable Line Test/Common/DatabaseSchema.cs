@@ -15,7 +15,19 @@ namespace Cable_Line_Test.Common
                 dbCon.Open();
                 createPartRunningSerialTable(dbCon);
                 makeLotNumberIndexNonUnique(dbCon);
+                addColumn(dbCon, "TESTING_DATA", "SCANNED_TEXT", "TEXT(255)");
+                addColumn(dbCon, "TESTING_DATA", "SCAN_RESULT", "TEXT(255)");
             }
+        }
+
+        // Printed label scan verification: what was scanned from the label and OK / NG / *** / NA
+        private static void addColumn(OleDbConnection dbCon, string tableName, string columnName, string columnType)
+        {
+            DataTable columns = dbCon.GetOleDbSchemaTable(OleDbSchemaGuid.Columns, new object[] { null, null, tableName, columnName });
+            if (columns.Rows.Count > 0)
+                return;
+
+            execute(dbCon, "ALTER TABLE " + tableName + " ADD COLUMN " + columnName + " " + columnType);
         }
 
         // Running lot number, one row per part per day (same structure as T0A)
