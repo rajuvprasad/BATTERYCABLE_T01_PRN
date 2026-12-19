@@ -2,7 +2,19 @@
 
 Newest first. Each entry lists the commit(s), what changed, and anything to do on the client PC.
 
-## 2026-12-12 - Printed label scan verification
+## 2026-12-19 - Lot number and traceability code in the grids
+
+- The LOT ID column in the Test Console results grid and in Data Console (Work Data) was always blank: it was bound
+  to a field `LOT_ID` that V2 does not have (V2 saves the lot number as `LOT_NUMBER`). Display only - saved data and
+  labels were never affected.
+- **Test Console results grid:** the column is now headed **LOT NO** and shows the lot number (e.g. `0000019`),
+  the same number printed on the label.
+- **Data Console:** the LOT ID column is replaced by **TRACEABILITY CODE** (same position), and so is the column in
+  the Excel export (header `TRACEABILITY_CODE`).
+- Files: `TestCenter.Designer.cs`, `WorkData.Designer.cs`.
+- **Client PC:** nothing to do.
+
+## 2026-12-12 - `b5c50b9` Printed label scan verification
 
 - **Scan the printed label.** After a PASS label prints, the operator scans it into the new "PRINTED LABEL SCAN DATA"
   box under the test results grid. Within 6 s of the print the first character must arrive; 2 s after it the text is

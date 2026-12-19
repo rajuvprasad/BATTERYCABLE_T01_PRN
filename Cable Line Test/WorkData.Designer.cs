@@ -49,7 +49,7 @@
             this.SlNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.PART_NUMBER = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.MACHINE_ID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.LOT_ID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.TRACEABILITY_CODE = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.DATETIME = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.OVERALL_STATUS = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.CAR_MAKER = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -295,7 +295,7 @@
             this.SlNo,
             this.PART_NUMBER,
             this.MACHINE_ID,
-            this.LOT_ID,
+            this.TRACEABILITY_CODE,
             this.DATETIME,
             this.OVERALL_STATUS,
             this.CAR_MAKER,
@@ -358,14 +358,14 @@
             this.MACHINE_ID.Name = "MACHINE_ID";
             this.MACHINE_ID.ReadOnly = true;
             // 
-            // LOT_ID
+            // TRACEABILITY_CODE
             // 
-            this.LOT_ID.DataPropertyName = "LOT_ID";
-            this.LOT_ID.FillWeight = 80.83756F;
-            this.LOT_ID.HeaderText = "LOT ID";
-            this.LOT_ID.MinimumWidth = 100;
-            this.LOT_ID.Name = "LOT_ID";
-            this.LOT_ID.ReadOnly = true;
+            this.TRACEABILITY_CODE.DataPropertyName = "TRACEABILITY_CODE";
+            this.TRACEABILITY_CODE.FillWeight = 130F;
+            this.TRACEABILITY_CODE.HeaderText = "TRACEABILITY CODE";
+            this.TRACEABILITY_CODE.MinimumWidth = 150;
+            this.TRACEABILITY_CODE.Name = "TRACEABILITY_CODE";
+            this.TRACEABILITY_CODE.ReadOnly = true;
             // 
             // DATETIME
             // 
@@ -546,7 +546,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn SlNo;
         private System.Windows.Forms.DataGridViewTextBoxColumn PART_NUMBER;
         private System.Windows.Forms.DataGridViewTextBoxColumn MACHINE_ID;
-        private System.Windows.Forms.DataGridViewTextBoxColumn LOT_ID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn TRACEABILITY_CODE;
         private System.Windows.Forms.DataGridViewTextBoxColumn DATETIME;
         private System.Windows.Forms.DataGridViewTextBoxColumn OVERALL_STATUS;
         private System.Windows.Forms.DataGridViewTextBoxColumn CAR_MAKER;

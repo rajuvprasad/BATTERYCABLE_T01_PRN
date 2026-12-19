@@ -986,11 +986,11 @@
             // LOT_ID
             // 
             this.LOT_ID.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
-            this.LOT_ID.DataPropertyName = "LOT_ID";
+            this.LOT_ID.DataPropertyName = "LOT_NUMBER";
             dataGridViewCellStyle25.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             this.LOT_ID.DefaultCellStyle = dataGridViewCellStyle25;
             this.LOT_ID.FillWeight = 93.27411F;
-            this.LOT_ID.HeaderText = "LOT ID";
+            this.LOT_ID.HeaderText = "LOT NO";
             this.LOT_ID.MinimumWidth = 140;
             this.LOT_ID.Name = "LOT_ID";
             this.LOT_ID.ReadOnly = true;
