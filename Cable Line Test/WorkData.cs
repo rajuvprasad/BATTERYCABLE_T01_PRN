@@ -63,7 +63,9 @@ namespace Cable_Line_Test
             using (OleDbConnection dbCon = new OleDbConnection(Properties.Settings.Default.CLTConnectionString))
             {
                 dbCon.Open();
-                string selectCmdTxt = " SELECT * FROM PART_DETAILS, TESTING_DATA WHERE PART_NUMBER = PARTDETAILS_PART_NUMBER ORDER BY PART_NUMBER, DATETIME ";
+                // Part details come from the test record (as they were when tested); only the active flag comes from the part
+                string selectCmdTxt = " SELECT T.*, P.PART_NUMBER, P.IS_ACTIVE FROM TESTING_DATA AS T INNER JOIN PART_DETAILS AS P " +
+                    " ON T.PARTDETAILS_PART_NUMBER = P.PART_NUMBER ORDER BY P.PART_NUMBER, T.[DATETIME] ";
                 OleDbDataAdapter adapter = new OleDbDataAdapter(selectCmdTxt, dbCon);
                 dataTable = new DataTable();
                 adapter.Fill(dataTable);
@@ -75,6 +77,7 @@ namespace Cable_Line_Test
                 dgv_Report.ClearSelection();
             }
             populate_SerialNumberColumn();
+            fit_ColumnWidths();
         }
 
         private void populate_SerialNumberColumn()
@@ -82,6 +85,36 @@ namespace Cable_Line_Test
             int i = 1;
             foreach (DataGridViewRow row in dgv_Report.Rows)
                 row.Cells["SlNo"].Value = i++;
+        }
+
+        // Each column is as wide as its heading or its longest value in the current results, whichever is wider.
+        private void fit_ColumnWidths()
+        {
+            foreach (DataGridViewColumn column in dgv_Report.Columns)
+            {
+                // Measure each different text only once; AutoResizeColumns takes several seconds on large results.
+                HashSet<string> measuredTexts = new HashSet<string>();
+                DataGridViewCell widestCell = null;
+                int widestText = 0;
+                foreach (DataGridViewRow row in dgv_Report.Rows)
+                {
+                    DataGridViewCell cell = row.Cells[column.Index];
+                    string text = Convert.ToString(cell.FormattedValue);
+                    if (!measuredTexts.Add(text))
+                        continue;
+                    int textWidth = TextRenderer.MeasureText(text, dgv_Report.DefaultCellStyle.Font).Width;
+                    if (textWidth > widestText)
+                    {
+                        widestText = textWidth;
+                        widestCell = cell;
+                    }
+                }
+
+                int width = column.GetPreferredWidth(DataGridViewAutoSizeColumnMode.ColumnHeader, true);
+                if (widestCell != null)
+                    width = Math.Max(width, widestCell.PreferredSize.Width);
+                column.Width = width;
+            }
         }
 
         private void dateTimePicker_StartDate_ValueChanged(object sender, EventArgs e)
@@ -132,6 +165,7 @@ namespace Cable_Line_Test
             dgv_Report.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(238, 239, 249);
             dgv_Report.ClearSelection();
             populate_SerialNumberColumn();
+            fit_ColumnWidths();
         }
 
         private void cb_PartNumber_SelectedIndexChanged(object sender, EventArgs e)
@@ -157,6 +191,8 @@ namespace Cable_Line_Test
             }
             else
             {
+                // Do not leave the previous part's status behind, it would hide tests from the next search
+                cb_PartStatus.SelectedIndex = 0;
                 cb_PartStatus.Enabled = true;
             }
         }

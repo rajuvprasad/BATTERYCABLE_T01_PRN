@@ -31,6 +31,7 @@
             this.components = new System.ComponentModel.Container();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
             this.splitContainer2 = new System.Windows.Forms.SplitContainer();
             this.btn_Search = new System.Windows.Forms.Button();
@@ -53,7 +54,7 @@
             this.DATETIME = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.OVERALL_STATUS = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.CAR_MAKER = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.PART_MAKER = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.PART_NAME = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.ALC = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.TRANSMISSION = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.CAR_MODEL = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -279,14 +280,14 @@
             this.dgv_Report.AllowUserToDeleteRows = false;
             this.dgv_Report.AllowUserToResizeColumns = false;
             this.dgv_Report.AllowUserToResizeRows = false;
-            this.dgv_Report.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgv_Report.BackgroundColor = System.Drawing.SystemColors.Window;
             this.dgv_Report.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.dgv_Report.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.Raised;
-            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle1.BackColor = System.Drawing.Color.Black;
             dataGridViewCellStyle1.Font = new System.Drawing.Font("Cambria", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             dataGridViewCellStyle1.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle1.Padding = new System.Windows.Forms.Padding(6, 0, 6, 0);
             dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
             this.dgv_Report.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dgv_Report.ColumnHeadersHeight = 30;
@@ -299,7 +300,7 @@
             this.DATETIME,
             this.OVERALL_STATUS,
             this.CAR_MAKER,
-            this.PART_MAKER,
+            this.PART_NAME,
             this.ALC,
             this.TRANSMISSION,
             this.CAR_MODEL,
@@ -307,10 +308,11 @@
             this.VARIANT,
             this.SCANNED_TEXT,
             this.SCAN_RESULT});
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
             dataGridViewCellStyle2.Font = new System.Drawing.Font("Cambria", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle2.Padding = new System.Windows.Forms.Padding(9, 0, 6, 0);
             dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
             dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
             dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
@@ -333,7 +335,6 @@
             // SlNo
             // 
             this.SlNo.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
-            this.SlNo.FillWeight = 329.9492F;
             this.SlNo.HeaderText = "NO";
             this.SlNo.MinimumWidth = 50;
             this.SlNo.Name = "SlNo";
@@ -343,126 +344,101 @@
             // PART_NUMBER
             // 
             this.PART_NUMBER.DataPropertyName = "PART_NUMBER";
-            this.PART_NUMBER.FillWeight = 80.83756F;
             this.PART_NUMBER.HeaderText = "PART NUMBER";
-            this.PART_NUMBER.MinimumWidth = 100;
             this.PART_NUMBER.Name = "PART_NUMBER";
             this.PART_NUMBER.ReadOnly = true;
             // 
             // MACHINE_ID
             // 
             this.MACHINE_ID.DataPropertyName = "MACHINE_ID";
-            this.MACHINE_ID.FillWeight = 80.83756F;
             this.MACHINE_ID.HeaderText = "MACHINE ID";
-            this.MACHINE_ID.MinimumWidth = 50;
             this.MACHINE_ID.Name = "MACHINE_ID";
             this.MACHINE_ID.ReadOnly = true;
             // 
             // TRACEABILITY_CODE
             // 
             this.TRACEABILITY_CODE.DataPropertyName = "TRACEABILITY_CODE";
-            this.TRACEABILITY_CODE.FillWeight = 130F;
             this.TRACEABILITY_CODE.HeaderText = "TRACEABILITY CODE";
-            this.TRACEABILITY_CODE.MinimumWidth = 150;
             this.TRACEABILITY_CODE.Name = "TRACEABILITY_CODE";
             this.TRACEABILITY_CODE.ReadOnly = true;
             // 
             // DATETIME
             // 
             this.DATETIME.DataPropertyName = "DATETIME";
-            this.DATETIME.FillWeight = 80.83756F;
+            dataGridViewCellStyle3.Format = "dd-MMM-yyyy hh:mm:ss tt";
+            dataGridViewCellStyle3.FormatProvider = new System.Globalization.CultureInfo("en-US");
+            this.DATETIME.DefaultCellStyle = dataGridViewCellStyle3;
             this.DATETIME.HeaderText = "CREATED DATE";
-            this.DATETIME.MinimumWidth = 100;
             this.DATETIME.Name = "DATETIME";
             this.DATETIME.ReadOnly = true;
             // 
             // OVERALL_STATUS
             // 
             this.OVERALL_STATUS.DataPropertyName = "OVERALL_STATUS";
-            this.OVERALL_STATUS.FillWeight = 80.83756F;
             this.OVERALL_STATUS.HeaderText = "STATUS";
-            this.OVERALL_STATUS.MinimumWidth = 50;
             this.OVERALL_STATUS.Name = "OVERALL_STATUS";
             this.OVERALL_STATUS.ReadOnly = true;
             // 
             // CAR_MAKER
             // 
             this.CAR_MAKER.DataPropertyName = "CAR_MAKER";
-            this.CAR_MAKER.FillWeight = 80.83756F;
             this.CAR_MAKER.HeaderText = "CAR MAKER";
-            this.CAR_MAKER.MinimumWidth = 80;
             this.CAR_MAKER.Name = "CAR_MAKER";
             this.CAR_MAKER.ReadOnly = true;
             // 
-            // PART_MAKER
+            // PART_NAME
             // 
-            this.PART_MAKER.DataPropertyName = "PART_MAKER";
-            this.PART_MAKER.FillWeight = 80.83756F;
-            this.PART_MAKER.HeaderText = "PART MAKER";
-            this.PART_MAKER.MinimumWidth = 80;
-            this.PART_MAKER.Name = "PART_MAKER";
-            this.PART_MAKER.ReadOnly = true;
+            this.PART_NAME.DataPropertyName = "PART_NAME";
+            this.PART_NAME.HeaderText = "PART NAME";
+            this.PART_NAME.Name = "PART_NAME";
+            this.PART_NAME.ReadOnly = true;
             // 
             // ALC
             // 
             this.ALC.DataPropertyName = "ALC";
-            this.ALC.FillWeight = 80.83756F;
             this.ALC.HeaderText = "ALC CODE";
-            this.ALC.MinimumWidth = 50;
             this.ALC.Name = "ALC";
             this.ALC.ReadOnly = true;
             // 
             // TRANSMISSION
             // 
             this.TRANSMISSION.DataPropertyName = "TRANSMISSION";
-            this.TRANSMISSION.FillWeight = 80.83756F;
             this.TRANSMISSION.HeaderText = "AT/MT";
-            this.TRANSMISSION.MinimumWidth = 50;
             this.TRANSMISSION.Name = "TRANSMISSION";
             this.TRANSMISSION.ReadOnly = true;
             // 
             // CAR_MODEL
             // 
             this.CAR_MODEL.DataPropertyName = "CAR_MODEL";
-            this.CAR_MODEL.FillWeight = 80.83756F;
             this.CAR_MODEL.HeaderText = "MODEL";
-            this.CAR_MODEL.MinimumWidth = 80;
             this.CAR_MODEL.Name = "CAR_MODEL";
             this.CAR_MODEL.ReadOnly = true;
             // 
             // ENGINE
             // 
             this.ENGINE.DataPropertyName = "ENGINE";
-            this.ENGINE.FillWeight = 80.83756F;
             this.ENGINE.HeaderText = "ENGINE";
-            this.ENGINE.MinimumWidth = 80;
             this.ENGINE.Name = "ENGINE";
             this.ENGINE.ReadOnly = true;
             // 
             // VARIANT
             // 
             this.VARIANT.DataPropertyName = "VARIANT";
-            this.VARIANT.FillWeight = 80.83756F;
             this.VARIANT.HeaderText = "VARIANT";
-            this.VARIANT.MinimumWidth = 50;
             this.VARIANT.Name = "VARIANT";
             this.VARIANT.ReadOnly = true;
             //
             // SCANNED_TEXT
             //
             this.SCANNED_TEXT.DataPropertyName = "SCANNED_TEXT";
-            this.SCANNED_TEXT.FillWeight = 161.6751F;
             this.SCANNED_TEXT.HeaderText = "SCANNED TEXT";
-            this.SCANNED_TEXT.MinimumWidth = 150;
             this.SCANNED_TEXT.Name = "SCANNED_TEXT";
             this.SCANNED_TEXT.ReadOnly = true;
             //
             // SCAN_RESULT
             //
             this.SCAN_RESULT.DataPropertyName = "SCAN_RESULT";
-            this.SCAN_RESULT.FillWeight = 80.83756F;
             this.SCAN_RESULT.HeaderText = "SCAN RESULT";
-            this.SCAN_RESULT.MinimumWidth = 50;
             this.SCAN_RESULT.Name = "SCAN_RESULT";
             this.SCAN_RESULT.ReadOnly = true;
             //
@@ -550,7 +526,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn DATETIME;
         private System.Windows.Forms.DataGridViewTextBoxColumn OVERALL_STATUS;
         private System.Windows.Forms.DataGridViewTextBoxColumn CAR_MAKER;
-        private System.Windows.Forms.DataGridViewTextBoxColumn PART_MAKER;
+        private System.Windows.Forms.DataGridViewTextBoxColumn PART_NAME;
         private System.Windows.Forms.DataGridViewTextBoxColumn ALC;
         private System.Windows.Forms.DataGridViewTextBoxColumn TRANSMISSION;
         private System.Windows.Forms.DataGridViewTextBoxColumn CAR_MODEL;

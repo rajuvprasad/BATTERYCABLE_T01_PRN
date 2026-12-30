@@ -47,10 +47,10 @@ namespace Cable_Line_Test
 
                 //MessageBox.Show("Logged in User Name: " + user);
 
-                if (Common.Utils.getPixels(10M) == 0)
+                if (!Common.MachineIDSetting.CheckIsSet())
                 {
-                    MessageBox.Show("Monitor/Screen Size is NOT set. Please go to COMPort Settings Form and update Screen Size.");
                     this.Close();
+                    return;
                 }
 
                 barcodePrintFileNamesDataTable.Columns.AddRange(new DataColumn[2] { new DataColumn("DISPLAY_MEMBER", typeof(string)), new DataColumn("VALUE_MEMBER", typeof(string)) });
@@ -148,8 +148,11 @@ namespace Cable_Line_Test
                 txt_PartNumber.Text = row.Cells["PART_NUMBER"].Value.ToString();
                 selectedPartNumber = row.Cells["PART_NUMBER"].Value.ToString();
                 txt_ALC.Text = row.Cells["ALC"].Value.ToString();
+                // A part without a label file shows "Select", not the file of the part clicked before it
                 if (!string.IsNullOrEmpty(barcodePrintFileName))
-                    cb_PrintFileList.SelectedIndex = cb_PrintFileList.FindString(barcodePrintFileName);
+                    cb_PrintFileList.SelectedIndex = cb_PrintFileList.FindStringExact(barcodePrintFileName);
+                else
+                    cb_PrintFileList.SelectedIndex = cb_PrintFileList.Items.Count > 0 ? 0 : -1;
                 cb_Transmission.SelectedIndex = cb_Transmission.FindString(row.Cells["TRANSMISSION"].Value.ToString());
                 txt_CarModel.Text = row.Cells["CAR_MODEL"].Value.ToString();
                 txt_Engine.Text = row.Cells["ENGINE"].Value.ToString();

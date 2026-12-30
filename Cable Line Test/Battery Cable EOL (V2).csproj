@@ -116,7 +116,7 @@
     <Compile Include="Common\SystemDateCheck.cs" />
     <Compile Include="Common\ControlMover.cs" />
     <Compile Include="Common\RawPrinterHelper.cs" />
-    <Compile Include="Common\Utils.cs" />
+    <Compile Include="Common\MachineIDSetting.cs" />
     <Compile Include="Common\Validate.cs" />
     <Compile Include="Dask.cs" />
     <Compile Include="Helper.cs" />

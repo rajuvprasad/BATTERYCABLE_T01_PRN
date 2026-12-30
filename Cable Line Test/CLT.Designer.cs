@@ -40,10 +40,7 @@
             this.labelPrintInfoToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripBtn_Exit = new System.Windows.Forms.ToolStripButton();
             this.MainPanel = new System.Windows.Forms.Panel();
-            this.numericUpDown_ScreenSize = new System.Windows.Forms.NumericUpDown();
-            this.label10 = new System.Windows.Forms.Label();
             this.MainToolBar.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown_ScreenSize)).BeginInit();
             this.SuspendLayout();
             // 
             // MainToolBar
@@ -178,44 +175,12 @@
             this.MainPanel.Size = new System.Drawing.Size(1260, 627);
             this.MainPanel.TabIndex = 1;
             // 
-            // numericUpDown_ScreenSize
-            // 
-            this.numericUpDown_ScreenSize.DecimalPlaces = 1;
-            this.numericUpDown_ScreenSize.Font = new System.Drawing.Font("Cambria", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.numericUpDown_ScreenSize.Increment = new decimal(new int[] {
-            1,
-            0,
-            0,
-            65536});
-            this.numericUpDown_ScreenSize.Location = new System.Drawing.Point(1182, 10);
-            this.numericUpDown_ScreenSize.Maximum = new decimal(new int[] {
-            55,
-            0,
-            0,
-            0});
-            this.numericUpDown_ScreenSize.Name = "numericUpDown_ScreenSize";
-            this.numericUpDown_ScreenSize.Size = new System.Drawing.Size(68, 32);
-            this.numericUpDown_ScreenSize.TabIndex = 255;
-            this.numericUpDown_ScreenSize.ValueChanged += new System.EventHandler(this.numericUpDown_ScreenSize_ValueChanged);
-            // 
-            // label10
-            // 
-            this.label10.Font = new System.Drawing.Font("Cambria", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label10.Location = new System.Drawing.Point(1069, 9);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(107, 34);
-            this.label10.TabIndex = 254;
-            this.label10.Text = "SCREEN SIZE:";
-            this.label10.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
             // BCC
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSize = true;
             this.ClientSize = new System.Drawing.Size(1260, 677);
-            this.Controls.Add(this.numericUpDown_ScreenSize);
-            this.Controls.Add(this.label10);
             this.Controls.Add(this.MainPanel);
             this.Controls.Add(this.MainToolBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Fixed3D;
@@ -228,10 +193,8 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "BATTERY CABLE EOL";
             this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.BCC_FormClosed);
-            this.Load += new System.EventHandler(this.BCC_Load);
             this.MainToolBar.ResumeLayout(false);
             this.MainToolBar.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown_ScreenSize)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -249,8 +212,6 @@
         private System.Windows.Forms.ToolStripMenuItem userManualToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem supportToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem labelPrintInfoToolStripMenuItem;
-        private System.Windows.Forms.NumericUpDown numericUpDown_ScreenSize;
-        private System.Windows.Forms.Label label10;
     }
 }
 

@@ -1,7 +1,6 @@
 ﻿using Cable_Line_Test.Resources;
 using System;
 using System.Collections.Generic;
-using System.Configuration;
 using System.Data;
 using System.Data.OleDb;
 using System.Diagnostics;
@@ -65,17 +64,17 @@ namespace Cable_Line_Test
 
         private void TestCenter_Load(object sender, EventArgs e)
         {
+            // The traceability code cannot be built without the machine ID
+            if (!Common.MachineIDSetting.CheckIsSet())
+            {
+                this.Close();
+                return;
+            }
+            machineID = Common.MachineIDSetting.Read();
+            lbl_MacId.Text = machineID;
+
             card = (ushort)DASK.Register_Card(DASK.PCI_7432, 0);
             player = new System.Media.SoundPlayer();
-
-            var configSettings = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
-            var settings = configSettings.AppSettings.Settings;
-
-            if (settings["MACHINE_ID"] != null)
-            {
-                lbl_MacId.Text = settings["MACHINE_ID"].Value;
-                machineID = settings["MACHINE_ID"].Value;
-            }
 
             txt_ALC.Focus();
         }
@@ -131,7 +130,14 @@ namespace Cable_Line_Test
                         }
                     }
 
-                    if (isPartExists)
+                    if (isPartExists && string.IsNullOrWhiteSpace(barcodePrintFileName))
+                    {
+                        // Without this the part would pass and be saved, but no label would print and nobody would know
+                        MessageBox.Show(string.Format(Constants.Messages.Label_File_Not_Set, txt_PartNumber.Text), "Label File Not Set", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+                        pictureBox_PartImage.Image = null;
+                        clearForm_WaitForBarcodeScan();
+                    }
+                    else if (isPartExists)
                     {
                         using (OleDbConnection dbCon = new OleDbConnection(Properties.Settings.Default.CLTConnectionString))
                         {
@@ -472,8 +478,10 @@ namespace Cable_Line_Test
                         using (var cmd = dbCon.CreateCommand())
                         {
                             cmd.Transaction = tx;
-                            cmd.CommandText = " INSERT INTO TESTING_DATA (MACHINE_ID, LOT_NUMBER, TRACEABILITY_CODE, RECORD_DATE, [DATETIME], OVERALL_STATUS, PARTDETAILS_PART_NUMBER, SCANNED_TEXT, SCAN_RESULT) " +
-                                " VALUES (@macId, @lotNumber, @traceabilityCode, @recordDate, @date, @status, @partnumber, @scannedText, @scanResult) ";
+                            cmd.CommandText = " INSERT INTO TESTING_DATA (MACHINE_ID, LOT_NUMBER, TRACEABILITY_CODE, RECORD_DATE, [DATETIME], OVERALL_STATUS, PARTDETAILS_PART_NUMBER, SCANNED_TEXT, SCAN_RESULT, " +
+                                " CAR_MAKER, PART_NAME, ALC, TRANSMISSION, CAR_MODEL, ENGINE, VARIANT) " +
+                                " VALUES (@macId, @lotNumber, @traceabilityCode, @recordDate, @date, @status, @partnumber, @scannedText, @scanResult, " +
+                                " @carMaker, @partName, @alc, @transmission, @carModel, @engine, @variant) ";
                             cmd.Parameters.AddWithValue("macId", machineID);
                             cmd.Parameters.AddWithValue("lotNumber", lotNo);
                             cmd.Parameters.AddWithValue("traceabilityCode", traceabilityCode);
@@ -483,6 +491,13 @@ namespace Cable_Line_Test
                             cmd.Parameters.AddWithValue("partnumber", txt_PartNumber.Text);
                             cmd.Parameters.AddWithValue("scannedText", (object)scannedText ?? DBNull.Value);
                             cmd.Parameters.AddWithValue("scanResult", (object)scanResult ?? DBNull.Value);
+                            cmd.Parameters.AddWithValue("carMaker", txt_CarMaker.Text);
+                            cmd.Parameters.AddWithValue("partName", txt_PartName.Text);
+                            cmd.Parameters.AddWithValue("alc", txt_ALC.Text.ToUpper());
+                            cmd.Parameters.AddWithValue("transmission", txt_ATMT.Text);
+                            cmd.Parameters.AddWithValue("carModel", txt_CarModel.Text);
+                            cmd.Parameters.AddWithValue("engine", txt_Engine.Text);
+                            cmd.Parameters.AddWithValue("variant", txt_Variant.Text);
                             cmd.ExecuteNonQuery();
 
                             cmd.Parameters.Clear();

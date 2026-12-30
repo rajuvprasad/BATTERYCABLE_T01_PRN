@@ -17,10 +17,13 @@ namespace Cable_Line_Test.Common
                 makeLotNumberIndexNonUnique(dbCon);
                 addColumn(dbCon, "TESTING_DATA", "SCANNED_TEXT", "TEXT(255)");
                 addColumn(dbCon, "TESTING_DATA", "SCAN_RESULT", "TEXT(255)");
+                // Part details as they were when tested, so a later edit in SETTINGS does not change old records
+                foreach (string partColumn in new[] { "CAR_MAKER", "PART_NAME", "ALC", "TRANSMISSION", "CAR_MODEL", "ENGINE", "VARIANT" })
+                    addColumn(dbCon, "TESTING_DATA", partColumn, "TEXT(255)");
             }
         }
 
-        // Printed label scan verification: what was scanned from the label and OK / NG / *** / NA
+        // Adds a column to an existing table if it is not there yet
         private static void addColumn(OleDbConnection dbCon, string tableName, string columnName, string columnType)
         {
             DataTable columns = dbCon.GetOleDbSchemaTable(OleDbSchemaGuid.Columns, new object[] { null, null, tableName, columnName });

@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Configuration;
 using System.IO;
 using System.Windows.Forms;
 
@@ -47,17 +46,6 @@ namespace Cable_Line_Test
             Application.Exit();
         }
 
-        private void BCC_Load(object sender, EventArgs e)
-        {
-            var configSettings = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
-            var settings = configSettings.AppSettings.Settings;
-
-            if (settings["SCREEN_SIZE"] != null)
-            {
-                numericUpDown_ScreenSize.Value = Decimal.Parse(settings["SCREEN_SIZE"].Value);
-            }
-        }
-
         private void toolStripBtn_Admin_Click(object sender, EventArgs e)
         {
             this.Hide();
@@ -85,21 +73,6 @@ namespace Cable_Line_Test
         {
             LabelPrintInfo labelPrintInfo = new LabelPrintInfo();
             labelPrintInfo.Show();
-        }
-
-        private void numericUpDown_ScreenSize_ValueChanged(object sender, EventArgs e)
-        {
-            var configSettings = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
-            var settings = configSettings.AppSettings.Settings;
-
-            // MONITOR/SCREEN Size Setting
-            if (settings["SCREEN_SIZE"] == null)
-                settings.Add("SCREEN_SIZE", numericUpDown_ScreenSize.Value.ToString());
-            else
-                settings["SCREEN_SIZE"].Value = numericUpDown_ScreenSize.Value.ToString();
-
-            configSettings.Save(ConfigurationSaveMode.Full, true);
-            ConfigurationManager.RefreshSection("appSettings");
         }
     }
 }

@@ -2,7 +2,34 @@
 
 Newest first. Each entry lists the commit(s), what changed, and anything to do on the client PC.
 
-## 2026-12-19 - Lot number and traceability code in the grids
+## 2026-12-30 - Data Console, part details saved per test, go-live preparation
+
+- **Data Console (Work Data):** columns are as wide as their heading or longest value, whichever is wider, and are
+  refitted on every search (horizontal scroll bar when needed). Headings and data are left aligned. CREATED DATE shows
+  the full time, e.g. `30-Dec-2026 09:05:07 AM`.
+- **PART MAKER is now PART NAME.** The old column was always blank, there is no such field in the database. The Excel
+  export heading changes from `PART_MAKER` to `PART_NAME`.
+- **PART STATUS goes back to ALL** when PART NUMBER is set back to ALL, so no tests are left out of the next search.
+- **Part details are saved with each test.** `TESTING_DATA` has 7 new columns (`CAR_MAKER`, `PART_NAME`, `ALC`,
+  `TRANSMISSION`, `CAR_MODEL`, `ENGINE`, `VARIANT`) and the Data Console shows these, so editing a part in SETTINGS no
+  longer changes its old tests. Tests saved before this version show blanks in these columns.
+- **Label file must be set.** The Test Console refuses a part with a blank label file and says what to do. Parts that
+  need no label use `NO_BARCODE_PRINT_FILE`.
+- **SETTINGS label file list** shows "Select" for a part without a label file (it kept showing the file of the part
+  clicked before), and only an exact file name is matched.
+- **Machine ID check.** The Test Console and SETTINGS close with a message if the machine ID is not set.
+- **Screen size removed** from the main window and SETTINGS. It was left over from the old Label Maker screen.
+- **New `tools/Copy-PartsFromOldVersion.ps1`:** one-time copy of the active parts, their lines and all logins from the
+  old version into a clean V2.0 database. Shows what it would do; copies only with `-Copy`. Never changes the old database.
+  It also makes `NO_BARCODE_PRINT_FILE` the first name in the installed `BarcodePrintFileNames.txt`.
+- Files: `WorkData.cs`, `WorkData.Designer.cs`, `WorkData.resx`, `TestCenter.cs`, `Settings.cs`, `CLT.cs`,
+  `CLT.Designer.cs`, `LabelPrintInfo.cs`, `Resources/Constants.cs`, `Common/DatabaseSchema.cs`,
+  `Common/MachineIDSetting.cs` (new), `Common/Utils.cs` (removed), bundled `CLT.accdb`.
+- **Client PC, go-live:** close both applications, rename the V2.0 `CLT.accdb` so a clean one is installed, run
+  `git pull` and `./install.sh`, run the copy script, set the machine ID on the Admin page (every install clears it),
+  then select the label file of every part in SETTINGS.
+
+## 2026-12-19 - `0f398ea` Lot number and traceability code in the grids
 
 - The LOT ID column in the Test Console results grid and in Data Console (Work Data) was always blank: it was bound
   to a field `LOT_ID` that V2 does not have (V2 saves the lot number as `LOT_NUMBER`). Display only - saved data and

@@ -46,7 +46,7 @@ namespace Cable_Line_Test
             sb.AppendLine();
             sb.AppendLine("PLACEHOLDERS IN THE PRN LABEL FILE");
             if (!machineIDUsable)
-                sb.AppendLine("  (examples use machine ID MC01 - set this PC's machine ID in Settings)");
+                sb.AppendLine("  (examples use machine ID MC01 - set this PC's machine ID on the Admin page)");
             sb.AppendLine();
             sb.AppendLine(string.Format("  {0,-24}{1,-58}{2}", "Placeholder", "Replaced with", "Example"));
             sb.AppendLine("  " + new string('-', 106));
